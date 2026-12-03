@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazz Quilombola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium, elegante e caloroso, no mesmo molde do site de Adão Rosa Monteiro
+   IDEA: programa de concerto: sobrancelhas com traço, títulos serifados com final em itálico, botões retos em caixa alta
+   PICTURE: fotos reais da Dadá, do grupo e do Blues Maracatu em painéis emoldurados
+   COLOUR and TYPE: branco predominante com azul real (acento e faixas profundas); Playfair Display + DM Sans
+   LAYOUT: barra fixa com logo e "Consultar agenda", hero em duas colunas, faixa de créditos em loop, seções com eyebrow + H2 + CTA */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f3f6ff;--ink:#0c1638;--muted:#55608a;--line:#dde3f5;
+  --blue:#1a3fc4;--blue2:#4f74ff;--deep:#0a1a5e;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--blue)}
+h2{font-size:clamp(34px,4.4vw,54px)}
+h3{font-size:25px}
+p{margin:0 0 1em;max-width:64ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+section{padding:clamp(64px,8vw,112px) 0}
+.alt{background:var(--bg2)}
+.dark{background:var(--deep);color:#fff}.dark h2 em,.dark h3 em{color:#9db3ff}.dark p{color:#d6defc}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:20px}
+.eyebrow::before{content:"";width:30px;height:1px;background:currentColor}
+.dark .eyebrow{color:#9db3ff}
+.lead{font-size:18px;color:var(--muted);margin-top:20px}
+.dark .lead{color:#d6defc}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;border-radius:2px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.fill{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 10px 26px -10px #1a3fc499}
+.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.dark .btn.line{border-color:#ffffff88;color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+/* topo */
+header.top{position:sticky;top:0;z-index:30;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:72px}
+.logo{text-decoration:none;line-height:1.1}
+.logo b{display:block;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
+.logo span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.top .btn{margin-left:auto;min-height:44px;padding:0 18px}
+.menu-btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.drawer{display:none;border-top:1px solid var(--line);background:#fff}
+.drawer.open{display:block}
+.drawer .wrap{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:24px;padding-bottom:28px}
+.drawer h4{margin:0 0 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.drawer a{display:block;padding:7px 0;text-decoration:none;font-size:16px}
+.drawer a:hover{color:var(--blue)}
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(46px,6vw,82px)}
+.hero p.lead b{color:var(--ink)}
+.frame{position:relative;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;box-shadow:0 30px 60px -30px #0a1a5e55}
+.frame img{width:100%;border-radius:8px;aspect-ratio:4/5;object-fit:cover}
+.badge{position:absolute;top:-16px;right:18px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71}
+.contact-line{margin-top:22px;font-size:15px;color:var(--muted)}
+.contact-line a{color:var(--blue);font-weight:700}
+/* faixa em loop */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#fff;margin-top:clamp(48px,6vw,80px)}
+.marquee .cap{padding:16px 0 0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track{display:flex;width:max-content;animation:roll 38s linear infinite}
+.track span{font-family:var(--serif);font-size:22px;padding:14px 26px;white-space:nowrap;color:var(--deep)}
+.track span::after{content:"✦";color:var(--blue2);font-size:12px;margin-left:52px;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* duas colunas */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);align-items:center}
+.checks{list-style:none;padding:0;margin:26px 0 0}
+.checks li{position:relative;padding:0 0 12px 36px}
+.checks li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#e6ecff;color:var(--blue);font-size:12px;font-weight:700;display:grid;place-items:center}
+.vcard{position:relative;display:block;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff}
+.vcard img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a1a5ee0 0,transparent 55%)}
+.vcard .play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue));display:grid;place-items:center;z-index:1;box-shadow:0 10px 30px #0008}
+.vcard .play::before{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vcard .cap{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}
+.vcard .cap small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#c9d5ff}
+.vcard .cap b{font-family:var(--serif);font-weight:400;font-size:24px}
+/* agenda */
+.event{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.8fr);gap:28px;align-items:center;margin-top:40px;border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:22px}
+.date b{display:block;font-family:var(--serif);font-size:54px;font-weight:400;line-height:1;color:var(--blue)}
+.date span{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:8px}
+.event img{border-radius:8px;aspect-ratio:3/2;object-fit:cover;width:100%}
+/* citação */
+blockquote{margin:30px 0 0;padding:6px 0 6px 24px;border-left:2px solid var(--blue);font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.2vw,26px);line-height:1.35;color:var(--deep)}
+.dark blockquote{color:#fff;border-color:#9db3ff}
+.numlist{list-style:none;padding:0;margin:26px 0 0;counter-reset:n}
+.numlist li{counter-increment:n;display:grid;grid-template-columns:52px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line)}
+.dark .numlist li{border-color:#ffffff22}
+.numlist li::before{content:counter(n,decimal-leading-zero);font-family:var(--serif);font-size:24px;color:var(--blue)}
+.dark .numlist li::before{color:#9db3ff}
+.numlist b{display:block}
+.pics2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:end}
+.pics2 img{border-radius:10px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pics2 img:last-child{margin-bottom:42px}
+/* integrantes */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:44px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.card .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .role{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);margin:8px 0 10px}
+.card p{font-size:15px;color:var(--muted)}
+.card button{margin-top:auto;align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--blue);color:var(--blue);font:700 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:8px 0;cursor:pointer;min-height:44px}
+.credits{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:30px;font-size:15px;color:var(--muted)}
+.credits b{color:var(--ink)}
+/* ficha (estilo DVD) */
+.specs{margin:26px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid #ffffff22}
+.specs dt,.specs dd{margin:0;padding:12px 0;border-bottom:1px solid #ffffff22}
+.specs dt{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#9db3ff;padding-right:24px}
+.discs{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:12px}
+.discs img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.discs img:first-child{grid-column:1/-1}
+/* números */
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.counters div{padding:26px 0}
+.counters b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--blue)}
+.counters span{font-size:14.5px;color:var(--muted)}
+/* formatos */
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:44px}
+.fmt{border:1px solid var(--line);border-radius:12px;padding:28px;background:#fff;display:flex;flex-direction:column}
+.fmt .rn{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--blue)}
+.fmt h3{margin:10px 0 12px}
+.fmt .ideal{margin:6px 0 22px;padding:14px 16px;background:var(--bg2);border-radius:8px;font-size:14.5px}
+.fmt .ideal b{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.fmt .btn{margin-top:auto;align-self:flex-start}
+/* carrossel */
+.rail-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-top:50px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 0 8px}
+.rail figure{margin:0;flex:0 0 auto;width:min(78vw,400px);scroll-snap-align:start}
+.rail img{width:100%;height:clamp(240px,32vw,340px);object-fit:cover;border-radius:10px;cursor:zoom-in}
+.rail figcaption{font-size:14px;color:#c9d5ff;margin-top:8px}
+/* galeria */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.filters button{min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.mosaic{columns:3 250px;column-gap:12px;margin-top:22px}
+.mosaic button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid}
+.mosaic img{width:100%;border-radius:8px}
+.count{margin-top:6px;font-size:14px;color:var(--muted)}
+/* vídeos */
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:40px}
+.video{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;min-height:88px}
+.video .p{flex:none;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue));display:grid;place-items:center}
+.video .p::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.video b{display:block;font-weight:500;line-height:1.3}
+.video small{color:var(--muted);font-size:13px}
+.video:hover{border-color:var(--blue)}
+/* passos e formulário */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.step{border-top:2px solid var(--blue);padding-top:18px}
+.step b{font-family:var(--serif);font-size:34px;font-weight:400;color:var(--blue);display:block}
+form{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,34px)}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+input,select,textarea{font:16px var(--sans);color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;min-height:48px;text-transform:none;letter-spacing:0}
+.full{grid-column:1/-1}
+#out{grid-column:1/-1;display:none;background:var(--bg2);border-radius:8px;padding:16px;font-size:15px;white-space:pre-line}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+details:first-of-type{border-top:1px solid var(--line);margin-top:34px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:16px 0;font-family:var(--serif);font-size:21px}
+summary::after{content:"+";color:var(--blue);font-family:var(--sans)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted)}
+/* cta final e rodapé */
+.final{text-align:center}.final h2{max-width:20ch;margin:0 auto}.final .btns{justify-content:center}
+footer{background:#061243;color:#b9c5ef;padding:44px 0 90px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer .logo b{color:#fff}footer .logo span{color:#9db3ff}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}footer nav a{text-decoration:none}
+.copy{width:100%;border-top:1px solid #ffffff1f;padding-top:18px;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--line)}
+.bar a{display:grid;place-items:center;min-height:56px;font:700 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.bar a:last-child{background:var(--blue);color:#fff}
+/* visualizador */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh}
+dialog::backdrop{background:#061243ee}
+dialog img{max-height:80vh;width:auto;margin:0 auto;border-radius:6px}
+dialog p{color:#fff;text-align:center;margin:10px auto 0;font-size:15px}
+.dbar{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.dbar button{min-height:44px;min-width:44px;padding:0 16px;border-radius:2px;border:1px solid #fff6;background:#0007;color:#fff;font:inherit;cursor:pointer}
+.biobox{background:#fff;color:var(--ink);border-radius:12px;padding:30px;max-width:660px;max-height:86vh;overflow:auto}.biobox a{color:var(--blue);font-weight:700}
+
+/* ===== camada premium: degradês azuis, fotos escurecidas, brilho sutil ===== */
+:root{--g-deep:linear-gradient(155deg,#030924 0%,#071a5c 48%,#1636a8 100%);--g-blue:linear-gradient(135deg,#5b7dff 0%,#1a3fc4 55%,#0e2a94 100%);--g-soft:linear-gradient(180deg,#ffffff 0%,#eef2ff 100%);--silver:#c9d5ff}
+h1 em,h2 em,h3 em{background:linear-gradient(100deg,#1a3fc4 0%,#5b7dff 60%,#1a3fc4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark h2 em,.dark h3 em,.hero h1 em,.final h2 em{background:linear-gradient(100deg,#9db3ff 0%,#ffffff 50%,#9db3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* topo em vidro azul-escuro */
+header.top{background:rgba(4,11,46,.95);border-bottom:1px solid #ffffff1a;backdrop-filter:blur(14px) saturate(1.3)}
+.logo b{color:#fff}.logo span{color:var(--silver)}
+.menu-btn{background:transparent;color:#fff;border-color:#ffffff40}
+.drawer{background:#050f3d;border-color:#ffffff1a}.drawer a{color:#e4e9ff}.drawer h4{color:var(--silver)}.drawer a:hover{color:#fff}
+/* hero escuro com degradê e luz */
+.hero{background:radial-gradient(1200px 600px at 85% 10%,#2b4fe0 0%,transparent 60%),var(--g-deep);color:#fff;padding-bottom:0}
+.hero .eyebrow{color:var(--silver)}
+.hero p.lead{color:#cfd8ff}.hero p.lead b{color:#fff}
+.hero .btn.line{border-color:#ffffff70;color:#fff}
+.contact-line{color:#aab7ee}.contact-line a{color:#fff}
+.frame{background:linear-gradient(160deg,#ffffff22,#ffffff05);border-color:#ffffff2a;box-shadow:0 40px 80px -30px #000c}
+.badge{background:#06134a;color:#fff;border-color:#ffffff33}
+.marquee{background:#030a2b;border-color:#ffffff1a}
+.marquee .cap{color:#8f9fd9}.track span{color:#e6ebff}.track span::after{color:#5b7dff}
+/* seções */
+.alt{background:var(--g-soft)}
+.dark{background:radial-gradient(900px 500px at 10% 0%,#1d3cc0 0%,transparent 55%),var(--g-deep)}
+.final{background:radial-gradient(800px 400px at 50% 0%,#2b4fe0 0%,transparent 60%),var(--g-deep)}
+footer{background:linear-gradient(180deg,#030924,#020617)}
+/* botões com brilho */
+.btn.fill{background:var(--g-blue);position:relative;overflow:hidden;box-shadow:0 14px 34px -12px #1a3fc4cc,inset 0 1px 0 #ffffff40}
+.btn.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.fill:hover::after{transform:translateX(120%)}
+/* fotos mais escuras e densas */
+.frame img,.pics2 img,.card img,.event img,.discs img,.mosaic img,.rail img,#historia img,#maracatu img,.vcard img{filter:brightness(.8) contrast(1.12) saturate(.92);transition:filter .5s}
+.card:hover img,.mosaic button:hover img,.rail img:hover{filter:brightness(.95) contrast(1.08)}
+.pics2 img,.card img,.event img,#historia img,#maracatu img{box-shadow:0 30px 60px -28px #030924}
+.vcard::after{background:linear-gradient(0deg,#030924f2 0%,#07165580 45%,#0716551a 100%)}
+.card{position:relative;box-shadow:0 20px 50px -30px #0a1a5e66}
+.card img{-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%)}
+.fmt,.event,form{box-shadow:0 24px 60px -36px #0a1a5e55}
+.fmt{background:linear-gradient(180deg,#fff,#f6f8ff)}
+.counters b{background:linear-gradient(180deg,#1a3fc4,#5b7dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.date b{background:linear-gradient(180deg,#1a3fc4,#5b7dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{background:#030924;border-color:#ffffff1a}.bar a{color:#fff}.bar a:last-child{background:var(--g-blue)}
+dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617fa)}
+
+@media (max-width:900px){
+  .hero .wrap,.two{grid-template-columns:1fr}
+  .event{grid-template-columns:96px minmax(0,1fr)}.event img{grid-column:1/-1}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drawer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .top .btn{display:none}.menu-btn{margin-left:auto}
+  .steps,form{grid-template-columns:1fr}
+  .bar{display:grid}
+  .pics2 img:last-child{margin-bottom:0}
+  .date b{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><b>Jazz Quilombola</b><span>Dadá Trindade · Blues Maracatu</span></a>
+    <a class="btn fill" href="#contratar">Consultar agenda ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">☰ Menu</button>
+  </div>
+  <div class="drawer" id="drawer"><div class="wrap">
+    <div><h4>01 · O grupo</h4><a href="#video">Vídeo</a><a href="#historia">História</a><a href="#dada">Dadá Trindade</a><a href="#integrantes">Integrantes</a></div>
+    <div><h4>02 · Contratar</h4><a href="#agenda">Agenda</a><a href="#formatos">Formatos</a><a href="#contratar">Como contratar</a><a href="#faq">Perguntas</a></div>
+    <div><h4>03 · Assistir</h4><a href="#maracatu">Blues Maracatu</a><a href="#galeria">Galeria</a><a href="#videos">Vídeos</a></div>
+  </div></div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Soul · Funk · Blues · Jazz</div>
+      <h1>A ancestralidade africana em <em>cada nota.</em></h1>
+      <p class="lead">Idealizado por <b>Dadá Trindade</b>, o <b>Jazz Quilombola</b> interpreta grandes expressões da música afro-americana com a força da <b>identidade quilombola</b> e da cultura popular brasileira.</p>
+      <div class="btns"><a class="btn fill" href="#contratar">Consultar agenda ↗</a><a class="btn line" href="#video">Assistir ao grupo ↘</a></div>
+      <p class="contact-line">Siga <a href="https://www.instagram.com/bluesmaracatu">@bluesmaracatu</a> no Instagram</p>
+    </div>
+    <div class="frame"><span class="badge">Agenda aberta para contratações</span><img src="img/dada-1.jpg" alt="Dadá Trindade de vestido azul-claro e colar de búzios"></div>
+  </div>
+  <div class="marquee" aria-label="Por onde a trajetória passou">
+    <div class="cap">Uma trajetória que passa por</div>
+    <div class="track" aria-hidden="true" id="track"></div>
+  </div>
+</section>
+
+<section id="video" class="alt"><div class="wrap two">
+  <div>
+    <div class="eyebrow">Conheça antes de contratar</div>
+    <h2>Em poucos minutos, você sente <em>a força do quilombo.</em></h2>
+    <p class="lead">Uma ponte entre continentes, ritmos e histórias, na voz de Dadá Trindade e no som do Jazz Quilombola.</p>
+    <ul class="checks">
+      <li>A origem: o Teatro Popular Solano Trindade, onde Dadá dançava com apenas um ano de idade.</li>
+      <li>A fusão do blues americano com o maracatu brasileiro, e do jazz com o samba.</li>
+      <li>Um repertório de soul, funk, blues e jazz com interpretação própria.</li>
+    </ul>
+    <div class="btns"><a class="btn fill" href="#contratar">Quero este show ↗</a></div>
+  </div>
+  <a class="vcard" href="https://youtu.be/7R_jIj-pdEU"><img src="img/show-7.jpg" alt="Guitarrista se apresentando diante do público"><span class="play" aria-hidden="true"></span><span class="cap"><small>Assistir no YouTube</small><b>Dada Trindade e Jazz Quilombola · Rock Steady</b></span></a>
+</div></section>
+
+<section id="agenda"><div class="wrap">
+  <div class="eyebrow">Agenda</div>
+  <h2>Agenda aberta para <em>novas datas.</em></h2>
+  <p class="lead">As próximas apresentações serão anunciadas aqui. Reserve agora a data do seu encontro.</p>
+  <article class="event">
+    <div class="date"><b>21</b><span>Nov 2026</span><span>Sábado</span></div>
+    <div><span class="tag">Estreia</span><h3>Primeira apresentação do <em>Jazz de Quilombolas</em></h3><p style="margin-top:10px;color:var(--muted)">Embu das Artes, São Paulo. O encontro de Dadá Trindade com o pianista Adão Rosa Monteiro que deu origem ao projeto.</p></div>
+    <img src="img/hero.jpg" alt="Apresentação com voz, guitarra e teclado diante do público">
+  </article>
+  <article class="event" style="margin-top:16px">
+    <div class="date"><b>17</b><span>Novembro</span><span>19h</span></div>
+    <div><span class="tag">Semana da Consciência Negra</span><h3>Haroldo Oliveira na <em>abertura oficial</em></h3><p style="margin-top:10px;color:var(--muted)">Recepção musical (MPB) da Cerimônia de Abertura da Semana da Consciência Negra, organizada pela Marcha da Consciência Negra de SP. Câmara Municipal de São Paulo, sala Sérgio Vieira de Mello.</p></div>
+    <img src="img/haroldo-praia.jpg" alt="Haroldo Oliveira com violão na praia">
+  </article>
+  <div class="btns"><a class="btn fill" href="#contratar">Consultar agenda ↗</a></div>
+</div></section>
+
+<section id="historia" class="dark"><div class="wrap two">
+  <div>
+    <div class="eyebrow">O grupo</div>
+    <h2>O nascimento do <em>Jazz de Quilombolas.</em></h2>
+    <ol class="numlist">
+      <li><span><b>A estreia</b>A primeira apresentação aconteceu em 21 de novembro de 2026, em Embu das Artes (SP), um momento especial na trajetória de Dadá Trindade e do pianista Adão Rosa Monteiro.</span></li>
+      <li><span><b>A decisão</b>Dali nasceu a vontade de dar continuidade ao projeto, unindo a ancestralidade africana, a identidade quilombola e a riqueza da música afro-americana.</span></li>
+      <li><span><b>O repertório</b>Soul, funk, blues e jazz com interpretação própria, marcada pela conexão entre as raízes africanas, brasileiras e americanas.</span></li>
+    </ol>
+    <blockquote>Mais do que um projeto musical, a continuidade de uma história de resistência, memória, identidade e liberdade.</blockquote>
+  </div>
+  <img src="img/show-6.jpg" alt="Guitarrista e tecladista tocando lado a lado" style="border-radius:12px;aspect-ratio:4/5;object-fit:cover;width:100%">
+</div></section>
+
+<section id="dada"><div class="wrap two">
+  <div class="pics2"><img src="img/dada-2.jpg" alt="Dadá Trindade sorrindo diante de um mural colorido"><img src="img/dada-1.jpg" alt="Dadá Trindade de vestido azul-claro"></div>
+  <div>
+    <div class="eyebrow">Idealizadora e voz</div>
+    <h2>Do Teatro Popular Solano Trindade <em>ao mundo.</em></h2>
+    <p class="lead">Dadá Trindade nasceu no Rio de Janeiro, em 18 de novembro de 1978. Com um ano de idade já dançava no Teatro Popular Solano Trindade, em contato com o maracatu, o coco de Alagoas e as danças regionais. Aos 14 anos, ao lado da mãe, já dava aulas no Sesc e em universidades.</p>
+    <p>Em 2000 levou a dança afro-brasileira à Itália, com aulas na Academia do Mestre Bachinho e um workshop em Milão. Nos Estados Unidos, apresentou-se na Biblioteca Central e no espetáculo The Road of Rhythm and Dance, no Rialto, com a Georgia State University. Participou também do filme O Nascimento do Samba, de Sérgio Zaigler.</p>
+    <p>De volta à Região dos Lagos (RJ), uniu as raízes da cultura popular brasileira às influências da música afro-americana e criou o Blues Maracatu. Mais tarde, ao convidar o pianista Adão Rosa Monteiro, realizou o sonho de formar um grupo de jazz de quilombolas.</p>
+    <blockquote style="color:var(--deep)">Criar pontes entre continentes, ritmos e histórias.</blockquote>
+  </div>
+</div></section>
+
+<section id="numeros" class="alt"><div class="wrap">
+  <div class="eyebrow">Trajetória</div>
+  <h2>Uma história que <em>atravessa palcos.</em></h2>
+  <div class="counters">
+    <div><b>01</b><span>ano de idade no primeiro palco, o Teatro Popular Solano Trindade</span></div>
+    <div><b>14</b><span>anos de idade quando começou a dar aulas de dança</span></div>
+    <div><b>03</b><span>países na trajetória de Dadá: Brasil, Itália e Estados Unidos</span></div>
+    <div><b>02</b><span>projetos: Jazz de Quilombolas e Blues Maracatu</span></div>
+  </div>
+</div></section>
+
+<section id="integrantes"><div class="wrap">
+  <div class="eyebrow">Integrantes</div>
+  <h2>Quem faz <em>o som.</em></h2>
+  <div class="cards" id="cards"></div>
+  <div class="credits"><span><b>Produção:</b> Haroldo Oliveira</span><span><b>Direção artística:</b> Adão Rosa Monteiro</span></div>
+</div></section>
+
+<section id="haroldo" class="dark"><div class="wrap two">
+  <div>
+    <div class="eyebrow">Discografia</div>
+    <h2>Haroldo Oliveira <em>assina o violão.</em></h2>
+    <p class="lead">Compositor, intérprete, produtor musical e diretor do Zog Studio. Começou na música aos nove anos, explora as raízes de sua ancestralidade negra e hoje assina a produção executiva do Jazz Quilombola.</p>
+    <dl class="specs">
+      <dt>EP</dt><dd>Brazilian World Music, com participação de Renato Piau: Pássaros e Você, Tem Samba Aí, Sonho Grátis e Luiz Gonzaga</dd>
+      <dt>DVD</dt><dd>3X4, show solo de voz e violão</dd>
+      <dt>CD</dt><dd>Cantorias, coletânea do Sarau Encontro de Utopias, com Sonho Grátis</dd>
+      <dt>CD</dt><dd>Fruto, gravado na Suíça com o tecladista Mikail Paklin</dd>
+      <dt>CD</dt><dd>São Punk Piripaque Industrial, com a Banda Kaliman (RGE-Som Livre)</dd>
+    </dl>
+  </div>
+  <div class="discs">
+    <img src="img/disco-1.jpg" alt="Encarte do disco Brazilian World Music">
+    <img src="img/disco-3.jpg" alt="Capa do disco São Punk Piripaque Industrial">
+    <img src="img/disco-2.jpg" alt="Capa do disco Fruto">
+  </div>
+</div></section>
+
+<section id="formatos"><div class="wrap">
+  <div class="eyebrow">Formatos</div>
+  <h2>Escolha a experiência <em>ideal para o seu público.</em></h2>
+  <div class="formats">
+    <article class="fmt"><span class="rn">I</span><h3>Show Jazz Quilombola</h3><p style="color:var(--muted)">Voz, violão, guitarra, teclado e percussão num repertório de soul, funk, blues e jazz com a força da cultura negra.</p><div class="ideal"><b>Ideal para</b>Festivais, casas de show, eventos culturais e celebrações</div><a class="btn line" href="#contratar">Consultar data ↗</a></article>
+    <article class="fmt"><span class="rn">II</span><h3>Blues Maracatu</h3><p style="color:var(--muted)">O grupo folclórico do Jazz Quilombola: tambores, dança e figurinos que celebram a ancestralidade africana.</p><div class="ideal"><b>Ideal para</b>Cortejos, centros culturais, escolas, Semana da Consciência Negra</div><a class="btn line" href="#contratar">Consultar data ↗</a></article>
+  </div>
+</div></section>
+
+<section id="maracatu" class="dark"><div class="wrap">
+  <div class="two">
+    <div>
+      <div class="eyebrow">O grupo folclórico</div>
+      <h2>Blues Maracatu, <em>tambor e dança.</em></h2>
+      <p class="lead">Nasceu de uma pesquisa de Dadá Trindade sobre as semelhanças entre a música afro-brasileira e a afro-americana: o blues e o maracatu, o jazz e o samba.</p>
+      <div class="btns"><a class="btn line" href="https://www.instagram.com/bluesmaracatu">@bluesmaracatu ↗</a></div>
+    </div>
+    <img src="img/show-2.jpg" alt="Dançarinas e dançarinos do Blues Maracatu em figurinos vermelhos" style="border-radius:12px;width:100%;aspect-ratio:3/2;object-fit:cover">
+  </div>
+  <div class="rail-head"><h3>Em cena</h3><div class="arrows"><button type="button" data-d="-1" aria-label="Fotos anteriores">‹</button><button type="button" data-d="1" aria-label="Próximas fotos">›</button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Fotos do Blues Maracatu"></div>
+</div></section>
+
+<section id="galeria" class="alt"><div class="wrap">
+  <div class="eyebrow">Galeria</div>
+  <h2>Veja e ouça <em>antes de decidir.</em></h2>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar fotos"></div>
+  <p class="count" id="count"></p>
+  <div class="mosaic" id="mosaic"></div>
+  <p class="count">Fotos dos ensaios: Ricardo Alvez documental.</p>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <div class="eyebrow">Vídeos</div>
+  <h2>Por onde a música <em>já passou.</em></h2>
+  <div class="videos" id="vids"></div>
+</div></section>
+
+<section id="contratar" class="alt"><div class="wrap">
+  <div class="eyebrow">Como contratar</div>
+  <h2>Simples, rápido e <em>direto com a produção.</em></h2>
+  <div class="steps">
+    <div class="step"><b>01</b>Conte o tipo de evento, a cidade e a data.</div>
+    <div class="step"><b>02</b>Escolha o formato: show Jazz Quilombola ou Blues Maracatu.</div>
+    <div class="step"><b>03</b>A produção, com Haroldo Oliveira, confirma a data e as condições.</div>
+  </div>
+  <form id="form">
+    <label>Seu nome<input name="nome" autocomplete="name" required></label>
+    <label>Tipo de evento<input name="tipo" placeholder="Festival, aniversário, escola…"></label>
+    <label>Formato<select name="formato"><option>Show Jazz Quilombola</option><option>Blues Maracatu</option><option>Ainda não sei</option></select></label>
+    <label>Cidade<input name="cidade"></label>
+    <label class="full">Data desejada<input name="data" type="date"></label>
+    <div class="full btns" style="margin-top:4px"><button class="btn fill" type="submit">Montar mensagem ↗</button></div>
+    <div id="out" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="eyebrow">Perguntas</div>
+  <h2>Tudo o que você precisa <em>para decidir.</em></h2>
+  <details><summary>Que tipo de música o Jazz Quilombola toca?</summary><p>Soul, funk, blues e jazz, com uma interpretação própria, marcada pela força da cultura negra e pela conexão entre as raízes africanas, brasileiras e americanas.</p></details>
+  <details><summary>O que é o Blues Maracatu?</summary><p>É o grupo folclórico do Jazz Quilombola, criado por Dadá Trindade a partir de sua pesquisa sobre as semelhanças entre a música afro-brasileira e a afro-americana.</p></details>
+  <details><summary>Quem cuida da produção?</summary><p>A produção é de Haroldo Oliveira, e a direção artística, de Adão Rosa Monteiro.</p></details>
+  <details><summary>Quando o grupo estreou?</summary><p>Em 21 de novembro de 2026, em Embu das Artes, São Paulo.</p></details>
+</div></section>
+
+<section class="dark final"><div class="wrap">
+  <h2>Seu público vai lembrar deste encontro. <em>Garanta a sua data.</em></h2>
+  <div class="btns"><a class="btn fill" href="#contratar">Consultar agenda ↗</a><a class="btn line" href="https://www.instagram.com/bluesmaracatu">Instagram ↗</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#inicio"><b>Jazz Quilombola</b><span>Dadá Trindade · Blues Maracatu</span></a>
+  <nav aria-label="Rodapé"><a href="https://www.instagram.com/bluesmaracatu">Instagram</a><a href="https://youtu.be/7R_jIj-pdEU">YouTube</a><a href="#galeria">Galeria</a><a href="#inicio">Voltar ao topo ↑</a></nav>
+  <div class="copy">© 2026 Jazz Quilombola · Ancestralidade · Resistência · Liberdade</div>
+</div></footer>
+
+<div class="bar"><a href="#videos">▶ Vídeos</a><a href="#contratar">Consultar data</a></div>
+
+<dialog id="dlg" aria-label="Foto ampliada"><img id="dImg" alt=""><p id="dCap"></p><div class="dbar"><button type="button" id="prev" aria-label="Foto anterior">‹</button><button type="button" id="dClose">Fechar</button><button type="button" id="next" aria-label="Próxima foto">›</button></div></dialog>
+<dialog id="bio" aria-label="Biografia"><div class="biobox"><div class="eyebrow" id="bRole"></div><h3 id="bName"></h3><div id="bText" style="margin-top:14px;color:var(--muted)"></div><button type="button" class="btn fill" id="bClose">Fechar</button></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const places=['Teatro Popular Solano Trindade','Sesc','Academia do Mestre Bachinho · Itália','Milão','Biblioteca Central · EUA','Rialto · Georgia State University','O Nascimento do Samba','Região dos Lagos · RJ','Embu das Artes · SP','Unicamp'];
+document.getElementById('track').innerHTML=places.concat(places).map(p=>`<span>${esc(p)}</span>`).join('');
+
+const members=[
+ {n:'Dadá Trindade',r:'Voz e idealização',img:'dada-1',s:'Bailarina, cantora e pesquisadora da cultura popular. Criadora do Blues Maracatu e idealizadora do Jazz Quilombola.',more:'Nasceu no Rio de Janeiro em 1978 e começou a dançar com um ano de idade no Teatro Popular Solano Trindade. Levou a dança afro-brasileira à Itália e aos Estados Unidos, participou do filme O Nascimento do Samba e, na Região dos Lagos (RJ), criou o Blues Maracatu. Em 2026 fundou o Jazz de Quilombolas ao lado do pianista Adão Rosa Monteiro.'},
+ {n:'Haroldo Oliveira',r:'Voz, violão e produção',img:'haroldo-2',s:'Compositor, músico, intérprete e produtor musical, diretor do Zog Studio e produtor executivo do grupo.',more:['Haroldo Oliveira começou sua jornada aos nove anos de idade. Compositor, músico, intérprete, produtor musical e diretor do Zog Studio, desenvolve um trabalho de música popular brasileira que explora as raízes de sua ancestralidade negra e sua brasilidade, passeando com swing e violão apurado por ritmos como samba, samba rock, samba de roda, boi-bumbá e ijexá, em composições autorais e em releituras dos grandes mestres da MPB.','Gravou pela RGE-Som Livre o CD São Punk Piripaque Industrial, um disco de reggae com faixas como Idioma (parceria com Da Ghama, ex-Cidade Negra), Guerra Santa e uma releitura reggae roots de Refavela, de Gilberto Gil. O CD Fruto, gravado na Suíça com o tecladista Mikail Paklin e outros músicos da cena europeia, traz Fruto, Levar o Samba, Noite e Alô Moisés.','Produziu e participou do CD Cantorias, coletânea do Sarau Encontro de Utopias, com a canção Sonho Grátis. O DVD solo 3X4 registra arranjos de violão preparados para o show solo. Seu trabalho mais recente é o EP Brazilian World Music, com participação do guitarrista Renato Piau, que tocou com Luiz Melodia e Tim Maia.','Militante das causas negras e antirracistas, atua em diversas frentes. No Jazz Quilombola, assina a produção executiva e toca violão.']},
+ {n:'Rafael de Assis',r:'Guitarra e violão',img:'rafael',s:'Guitarrista, violonista e compositor autodidata, criador do projeto Noites Ritmadas.',more:['Rafael de Assis é violonista, guitarrista e compositor autodidata. Advogado de profissão, mantém a carreira musical em paralelo. Já acompanhou bandas, cantoras e cantores em Sescs, teatros, bares, festas e eventos corporativos, e participou da gravação de singles, EPs e álbuns de artistas variados.','Na guitarra e no violão, passa por MPB, samba, pagode, samba rock, R&B, violão erudito, choro, flamenco, pop, rock, jazz, fusion, hip hop, neo soul e funk, da execução harmônica à improvisação melódica.','Desde 2019 é guitarrista do músico senegalês Alioune Gueye, o Kunta Kintê, e gravou em estúdio o single Old Skillz, com participação de Luedji Luna. Desde 2025 acompanha o músico e professor senegalês Daffa Fily Kanouté em apresentações sobre cultura africana nos Sescs.','Em 2021 criou o projeto Noites Ritmadas, de músicas autorais em sua maioria instrumentais, entre o fusion, o jazz, o R&B, o blues, o rock, o samba e as latinidades. O EP de mesmo nome saiu em 2023 nas plataformas digitais.'],links:[['EP Noites Ritmadas no Spotify','https://open.spotify.com/album/1WpEhpLNEEoizvL5NfZsRw'],['EP no YouTube','https://youtube.com/playlist?list=OLAK5uy_lstMJy4CIs20K_nVPzhGTda8jg3CvRBMo'],['Banda ao vivo','https://youtu.be/yovxR8MPO_o'],['Instagram @rfldeassis','https://www.instagram.com/rfldeassis']]},
+ {n:'Luís Bastos',r:'Percussão',img:'luis',s:'Percussionista do grupo.',more:'Percussionista do Jazz Quilombola, responsável pelas congas e pela base rítmica do grupo.'}
+];
+document.getElementById('cards').innerHTML=members.map((m,i)=>`<article class="card"><img src="img/${m.img}.jpg" alt="${esc(m.n)}" loading="lazy"><div class="in"><h3>${esc(m.n)}</h3><div class="role">${esc(m.r)}</div><p>${esc(m.s)}</p><button type="button" data-b="${i}">Ler biografia ↘</button></div></article>`).join('');
+const bio=document.getElementById('bio');
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const m=members[+b.dataset.b];$('bRole').textContent=m.r;$('bName').textContent=m.n;$('bText').innerHTML=[].concat(m.more).map(t=>`<p>${esc(t)}</p>`).join('')+(m.links?`<p>${m.links.map(l=>`<a href="${l[1]}">${esc(l[0])} ↗</a>`).join(' · ')}</p>`:'');try{bio.showModal()}catch(x){bio.setAttribute('open','')}});
+$('bClose').onclick=()=>bio.close();bio.addEventListener('click',e=>{if(e.target===bio)bio.close()});
+
+const photos=[
+ ['show-1','Blues Maracatu em cena','Blues Maracatu'],['show-3','Dança no Blues Maracatu','Blues Maracatu'],['show-4','Tambores do maracatu','Blues Maracatu'],['show-5','Cortejo pela rua','Blues Maracatu'],['show-10','Batuque na porta do casarão','Blues Maracatu'],['show-11','Cortejo à noite','Blues Maracatu'],['show-12','Tambor e agogô entre as obras da exposição','Blues Maracatu'],['show-13','Concentração antes da dança','Blues Maracatu'],
+ ['show-8','Voz no espetáculo','Shows'],['show-9','Voz no espetáculo','Shows'],['show-7','Guitarra diante do público','Shows'],['show-6','Guitarra e teclado','Shows'],['hero','Apresentação com voz, guitarra e teclado','Shows'],
+ ['ensaio-1','Ensaio aberto','Ensaios'],['ensaio-2','Ensaio aberto','Ensaios'],['ensaio-3','Roda de dança','Ensaios'],['ensaio-4','Roda de dança','Ensaios'],['ensaio-5','Tambores no ensaio','Ensaios'],['ensaio-6','Ensaio','Ensaios'],['ensaio-7','Ensaio','Ensaios'],['ensaio-8','Ensaio','Ensaios'],
+ ['dada-1','Dadá Trindade','Dadá Trindade'],['dada-2','Dadá Trindade','Dadá Trindade'],
+ ['haroldo-praia','Haroldo Oliveira','Músicos'],['haroldo-3','Haroldo Oliveira','Músicos'],['haroldo-renato','Haroldo Oliveira e Renato Piau','Músicos'],['haroldo-4','Haroldo Oliveira na rádio WPFW 89.3 FM','Músicos'],['haroldo-5','Haroldo Oliveira','Músicos'],['haroldo-6','Haroldo Oliveira na Avenida Paulista','Músicos'],['haroldo-7','Haroldo Oliveira','Músicos'],['haroldo','Haroldo Oliveira','Músicos'],['rafael-4','Rafael de Assis no palco','Músicos'],['rafael-2','Rafael de Assis','Músicos'],['rafael-3','Rafael de Assis','Músicos'],['luis','Luís Bastos','Músicos'],
+ ['memoria-1','Apresentação de maracatu na Unicamp, com o Teatro Popular Solano Trindade','Memória'],['memoria-2','Maracatu do Teatro Popular Solano Trindade','Memória'],['memoria-3','Encontro de folclore, Teatro Popular Solano Trindade','Memória']
+];
+let view=[],idx=0;
+const dlg=document.getElementById('dlg');
+const show=i=>{idx=(i+view.length)%view.length;const p=view[idx];$('dImg').src=`img/${p[0]}.jpg`;$('dImg').alt=p[1];$('dCap').textContent=p[1]};
+const open=(l,i)=>{view=l;show(i);try{dlg.showModal()}catch(x){dlg.setAttribute('open','')}};
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);$('dClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)});
+
+const railL=['show-1','show-3','show-4','show-5','show-10','show-11','show-12','show-13','show-7'].map(k=>photos.find(p=>p[0]===k));
+const rail=document.getElementById('rail');
+rail.innerHTML=railL.map((p,i)=>`<figure><img src="img/${p[0]}.jpg" alt="${esc(p[1])}" loading="lazy" data-r="${i}"><figcaption>${esc(p[1])}</figcaption></figure>`).join('');
+rail.addEventListener('click',e=>{const i=e.target.dataset.r;if(i!==undefined)open(railL,+i)});
+document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.d*rail.clientWidth*.8,behavior:'smooth'})));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:320});if(e.key==='ArrowLeft')rail.scrollBy({left:-320})});
+
+const cats=['Todas','Blues Maracatu','Shows','Ensaios','Dadá Trindade','Músicos','Memória'];let cur='Todas';
+const render=()=>{
+  $('filters').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const l=photos.filter(p=>cur==='Todas'||p[2]===cur);
+  $('count').textContent=`${l.length} fotos`;
+  $('mosaic').innerHTML=l.map((p,i)=>`<button type="button" data-g="${i}" aria-label="Ampliar: ${esc(p[1])}"><img src="img/${p[0]}.jpg" alt="${esc(p[1])}" loading="lazy"></button>`).join('');
+  $('mosaic').onclick=e=>{const b=e.target.closest('[data-g]');if(b)open(l,+b.dataset.g)};
+};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cur=b.dataset.c;render()}});render();
+
+const vids=[['Dada Trindade e Jazz Quilombola · Rock Steady','https://youtu.be/7R_jIj-pdEU'],['Dada Trindade e Jazz Quilombola · Louis Blues','https://youtu.be/fwm6T0N_FjM'],['Jazz Quilombola · ao vivo','https://youtu.be/y3z72qPpa48'],['Jongo Mineiro · Blues Maracatu · Dada Trindade','https://www.youtube.com/watch?v=2eyB7nMOLUQ'],['Jongo Fluminense e Samba Lenço Rural Paulista','https://youtu.be/baf8KCLIePs'],['Jongo Fluminense · Blues Maracatu','https://youtu.be/taffjMWRZvM'],['Blues Maracatu · vídeo','https://youtu.be/g_dVDQ9LHug']];
+document.getElementById('vids').innerHTML=vids.map(v=>`<a class="video" href="${v[1]}"><span class="p" aria-hidden="true"></span><span><b>${esc(v[0])}</b><small>Assistir no YouTube ↗</small></span></a>`).join('');
+
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData($('form'));const d=f.get('data')?f.get('data').split('-').reverse().join('/'):'a definir';
+  const msg=`Olá! Meu nome é ${f.get('nome')}. Gostaria de consultar uma data para o Jazz Quilombola.\nEvento: ${f.get('tipo')||'-'}\nFormato: ${f.get('formato')}\nCidade: ${f.get('cidade')||'-'}\nData: ${d}`;
+  $('out').style.display='block';$('out').textContent=msg;
+  const c=document.createElement('div');c.className='btns';c.innerHTML='<button type="button" class="btn fill" id="cp">Copiar mensagem</button><a class="btn line" href="https://www.instagram.com/bluesmaracatu">Enviar pelo Instagram ↗</a>';$('out').appendChild(c);
+  const cp=$('cp');cp.onclick=()=>{navigator.clipboard.writeText(msg).then(()=>{cp.textContent='Copiada'},()=>{cp.textContent='Selecione e copie o texto'})};
+});
+
+$('menuBtn').onclick=()=>{const o=$('drawer').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
+$('drawer').addEventListener('click',e=>{if(e.target.tagName==='A'){$('drawer').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}});
+}
+</script>
+</body>
+</html>
