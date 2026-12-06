@@ -235,6 +235,21 @@ footer{background:linear-gradient(180deg,#030924,#020617)}
 .bar{background:#030924;border-color:#ffffff1a}.bar a{color:#fff}.bar a:last-child{background:var(--g-blue)}
 dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617fa)}
 
+/* retrato P&B da Dadá com degradê azul */
+.portrait{position:relative;margin:0;padding:0 0 40px 0}
+.portrait .pf{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -30px #030924cc}
+.portrait .pf img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.portrait .pf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,36,0) 45%,rgba(7,26,92,.55) 75%,rgba(3,9,36,.92) 100%),linear-gradient(120deg,rgba(26,63,196,.28),rgba(26,63,196,0) 45%);pointer-events:none}
+.portrait .pcap{position:absolute;left:24px;bottom:22px;z-index:1;color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.portrait .pcap b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;text-transform:none;font-size:30px;margin-bottom:2px;background:linear-gradient(100deg,#c9d5ff,#fff 50%,#c9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.portrait .pmini{position:absolute;right:-18px;bottom:0;width:38%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:6px solid #fff;box-shadow:0 24px 50px -20px #030924aa;filter:brightness(.85) contrast(1.1)}
+@media(max-width:640px){.portrait .pmini{right:8px;width:34%}}
+/* player do vídeo */
+.vplayer{margin:0}
+.vplayer video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#030924;display:block;box-shadow:0 40px 80px -30px #000c;outline:1px solid #ffffff1f}
+.vplayer figcaption{margin-top:12px;font-size:14px;color:#c9d5ff}
+.vplayer figcaption b{color:#fff;font-weight:500}
+
 @media (max-width:900px){
   .hero .wrap,.two{grid-template-columns:1fr}
   .event{grid-template-columns:96px minmax(0,1fr)}.event img{grid-column:1/-1}
@@ -329,7 +344,10 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
 </div></section>
 
 <section id="dada"><div class="wrap two">
-  <div class="pics2"><img src="img/dada-2.jpg" alt="Dadá Trindade sorrindo diante de um mural colorido"><img src="img/dada-1.jpg" alt="Dadá Trindade de vestido azul-claro"></div>
+  <figure class="portrait">
+    <div class="pf"><img src="img/dada-retrato.jpg" alt="Retrato em preto e branco de Dadá Trindade sorrindo"><span class="pcap"><b>Dadá Trindade</b>Voz e idealização</span></div>
+    <img class="pmini" src="img/dada-1.jpg" alt="Dadá Trindade de vestido azul-claro e colar de búzios">
+  </figure>
   <div>
     <div class="eyebrow">Idealizadora e voz</div>
     <h2>Do Teatro Popular Solano Trindade <em>ao mundo.</em></h2>
@@ -393,9 +411,14 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
       <div class="eyebrow">O grupo folclórico</div>
       <h2>Blues Maracatu, <em>tambor e dança.</em></h2>
       <p class="lead">Nasceu de uma pesquisa de Dadá Trindade sobre as semelhanças entre a música afro-brasileira e a afro-americana: o blues e o maracatu, o jazz e o samba.</p>
-      <div class="btns"><a class="btn line" href="https://www.instagram.com/bluesmaracatu">@bluesmaracatu ↗</a></div>
+      <div class="btns"><a class="btn line" href="https://www.instagram.com/bluesmaracatu">@bluesmaracatu ↗</a><a class="btn line" href="https://www.instagram.com/trindadedada">@trindadedada ↗</a></div>
     </div>
-    <img src="img/show-2.jpg" alt="Dançarinas e dançarinos do Blues Maracatu em figurinos vermelhos" style="border-radius:12px;width:100%;aspect-ratio:3/2;object-fit:cover">
+    <figure class="vplayer">
+      <video controls playsinline preload="metadata" poster="img/maracatu-video-poster.jpg" aria-label="Vídeo A essência do Maracatu Blues">
+        <source src="video/blues-maracatu.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>A essência do Maracatu Blues</b> · Dadá Trindade e o batuque ancestral · 1min19s</figcaption>
+    </figure>
   </div>
   <div class="rail-head"><h3>Em cena</h3><div class="arrows"><button type="button" data-d="-1" aria-label="Fotos anteriores">‹</button><button type="button" data-d="1" aria-label="Próximas fotos">›</button></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Fotos do Blues Maracatu"></div>
