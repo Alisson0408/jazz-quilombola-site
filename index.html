@@ -278,6 +278,18 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
   .strip figcaption b{font-size:clamp(17px,1.6vw,22px)}
 }
 
+/* retrato da Dadá maior, sem foto pequena, encostado na borda esquerda */
+.portrait{padding:0}
+@media(min-width:901px){
+  #dada .two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  #dada .portrait{margin-left:calc(-1*max(5vw,18px) - max(0px,(100vw - 1180px)/2))}
+  #dada .portrait .pf{border-radius:0 16px 16px 0}
+  #dada .portrait .pf img{aspect-ratio:4/5;min-height:640px}
+  #dada .portrait .pcap{left:max(5vw,24px)}
+  #dada .portrait .pcap b{font-size:40px}
+}
+
+@media(max-width:640px){.logo b{font-size:14.5px;letter-spacing:.08em}.logo span{font-size:9.5px;letter-spacing:.14em}}
 @media (max-width:900px){
   .hero .wrap,.two{grid-template-columns:1fr}
   .event{grid-template-columns:96px minmax(0,1fr)}.event img{grid-column:1/-1}
@@ -383,7 +395,6 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
 <section id="dada"><div class="wrap two">
   <figure class="portrait">
     <div class="pf"><img src="img/dada-retrato.jpg" alt="Retrato em preto e branco de Dadá Trindade sorrindo"><span class="pcap"><b>Dadá Trindade</b>Voz e idealização</span></div>
-    <img class="pmini" src="img/dada-1.jpg" alt="Dadá Trindade de vestido azul-claro e colar de búzios">
   </figure>
   <div>
     <div class="eyebrow">Idealizadora e voz</div>
