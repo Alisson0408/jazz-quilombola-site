@@ -262,6 +262,21 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
 .strip figcaption b{display:block;color:#fff;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:clamp(15px,1.5vw,19px);margin-bottom:3px}
 @media(max-width:640px){.strip figcaption{left:6px;bottom:10px;font-size:9px}.strip figcaption b{font-size:13px}}
 
+/* abertura: painel dos integrantes de ponta a ponta na metade direita */
+.hero-marquee{padding:0;background:#030a2b}
+.hero-marquee .marquee{margin-top:0}
+@media(min-width:901px){
+  .hero{position:relative;overflow:hidden;padding:0}
+  .hero .wrap{min-height:calc(100vh - 72px - 96px);min-height:calc(100svh - 72px - 96px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-top:clamp(48px,6vw,90px);padding-bottom:clamp(48px,6vw,90px)}
+  .hero .wrap>div:first-child{padding-right:clamp(16px,3vw,48px);position:relative;z-index:2}
+  .band4{position:absolute;top:0;right:0;bottom:0;width:50%;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  .band4 .strips{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;gap:4px}
+  .band4::before{content:"";position:absolute;top:0;bottom:0;left:0;width:9%;z-index:3;background:linear-gradient(90deg,#040d3a 0%,rgba(4,13,58,.75) 35%,rgba(4,13,58,0) 100%);pointer-events:none}
+  .band4 .badge{top:24px;right:28px;bottom:auto;z-index:4}
+  .strip figcaption{bottom:40px;left:18px;z-index:4}
+  .strip figcaption b{font-size:clamp(17px,1.6vw,22px)}
+}
+
 @media (max-width:900px){
   .hero .wrap,.two{grid-template-columns:1fr}
   .event{grid-template-columns:96px minmax(0,1fr)}.event img{grid-column:1/-1}
@@ -303,14 +318,16 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
     </div>
     <div class="frame band4"><span class="badge">Agenda aberta para contratações</span>
       <div class="strips">
-        <figure class="strip"><img src="img/dada-retrato.jpg" alt="Dadá Trindade" style="object-position:44% 22%"><figcaption><b>Dadá Trindade</b>Voz</figcaption></figure>
+        <figure class="strip"><img src="img/dada-1.jpg" alt="Dadá Trindade" style="object-position:50% 18%"><figcaption><b>Dadá Trindade</b>Voz</figcaption></figure>
         <figure class="strip"><img src="img/haroldo-2.jpg" alt="Haroldo Oliveira" style="object-position:50% 20%"><figcaption><b>Haroldo Oliveira</b>Violão</figcaption></figure>
         <figure class="strip"><img src="img/rafael.jpg" alt="Rafael de Assis" style="object-position:55% 32%"><figcaption><b>Rafael de Assis</b>Guitarra</figcaption></figure>
         <figure class="strip"><img src="img/luis.jpg" alt="Luís Bastos" style="object-position:47% 25%"><figcaption><b>Luís Bastos</b>Percussão</figcaption></figure>
       </div>
     </div>
   </div>
-  <div class="marquee" aria-label="Por onde a trajetória passou">
+</section>
+<section class="hero-marquee" aria-label="Por onde a trajetória passou">
+  <div class="marquee">
     <div class="cap">Uma trajetória que passa por</div>
     <div class="track" aria-hidden="true" id="track"></div>
   </div>
