@@ -290,6 +290,13 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
 }
 
 @media(max-width:640px){.logo b{font-size:14.5px;letter-spacing:.08em}.logo span{font-size:9.5px;letter-spacing:.14em}}
+/* fotos da seção de produção executiva */
+.hphotos{display:grid;gap:14px}
+.hphotos figure{margin:0;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -28px #000c}
+.hphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;filter:brightness(.85) contrast(1.1)}
+.hphotos figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(3,9,36,.85));pointer-events:none}
+.hphotos figcaption{position:absolute;left:16px;bottom:12px;z-index:1;color:#e4e9ff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+
 @media (max-width:900px){
   .hero .wrap,.two{grid-template-columns:1fr}
   .event{grid-template-columns:96px minmax(0,1fr)}.event img{grid-column:1/-1}
@@ -332,7 +339,7 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
     <div class="frame band4"><span class="badge">Agenda aberta para contratações</span>
       <div class="strips">
         <figure class="strip"><img src="img/dada-1.jpg" alt="Dadá Trindade" style="object-position:50% 18%"><figcaption><b>Dadá Trindade</b>Voz</figcaption></figure>
-        <figure class="strip"><img src="img/haroldo-2.jpg" alt="Haroldo Oliveira" style="object-position:50% 20%"><figcaption><b>Haroldo Oliveira</b>Violão</figcaption></figure>
+        <figure class="strip"><img src="img/haroldo-2.jpg" alt="Haroldo Oliveira" style="object-position:50% 20%"><figcaption><b>Haroldo Oliveira</b>Produção executiva</figcaption></figure>
         <figure class="strip"><img src="img/rafael.jpg" alt="Rafael de Assis" style="object-position:55% 32%"><figcaption><b>Rafael de Assis</b>Guitarra</figcaption></figure>
         <figure class="strip"><img src="img/luis.jpg" alt="Luís Bastos" style="object-position:47% 25%"><figcaption><b>Luís Bastos</b>Percussão</figcaption></figure>
       </div>
@@ -372,8 +379,8 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
   </article>
   <article class="event" style="margin-top:16px">
     <div class="date"><b>17</b><span>Novembro</span><span>19h</span></div>
-    <div><span class="tag">Semana da Consciência Negra</span><h3>Haroldo Oliveira na <em>abertura oficial</em></h3><p style="margin-top:10px;color:var(--muted)">Recepção musical (MPB) da Cerimônia de Abertura da Semana da Consciência Negra, organizada pela Marcha da Consciência Negra de SP. Câmara Municipal de São Paulo, sala Sérgio Vieira de Mello.</p></div>
-    <img src="img/haroldo-praia.jpg" alt="Haroldo Oliveira com violão na praia">
+    <div><span class="tag">Semana da Consciência Negra</span><h3>Haroldo Oliveira, produtor executivo, na <em>abertura oficial</em></h3><p style="margin-top:10px;color:var(--muted)">Recepção musical (MPB) da Cerimônia de Abertura da Semana da Consciência Negra, organizada pela Marcha da Consciência Negra de SP. Câmara Municipal de São Paulo, sala Sérgio Vieira de Mello.</p></div>
+    <img src="img/haroldo-camara-grupo.jpg" alt="Participantes da Cerimônia de Abertura da Semana da Consciência Negra na Câmara Municipal de São Paulo, com faixa Reparação Já">
   </article>
   <div class="btns"><a class="btn fill" href="#contratar">Consultar agenda ↗</a></div>
 </div></section>
@@ -421,27 +428,7 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
   <div class="eyebrow">Integrantes</div>
   <h2>Quem faz <em>o som.</em></h2>
   <div class="cards" id="cards"></div>
-  <div class="credits"><span><b>Produção:</b> Haroldo Oliveira</span><span><b>Direção artística:</b> Adão Rosa Monteiro</span></div>
-</div></section>
-
-<section id="haroldo" class="dark"><div class="wrap two">
-  <div>
-    <div class="eyebrow">Discografia</div>
-    <h2>Haroldo Oliveira <em>assina o violão.</em></h2>
-    <p class="lead">Compositor, intérprete, produtor musical e diretor do Zog Studio. Começou na música aos nove anos, explora as raízes de sua ancestralidade negra e hoje assina a produção executiva do Jazz de Quilombolas.</p>
-    <dl class="specs">
-      <dt>EP</dt><dd>Brazilian World Music, com participação de Renato Piau: Pássaros e Você, Tem Samba Aí, Sonho Grátis e Luiz Gonzaga</dd>
-      <dt>DVD</dt><dd>3X4, show solo de voz e violão</dd>
-      <dt>CD</dt><dd>Cantorias, coletânea do Sarau Encontro de Utopias, com Sonho Grátis</dd>
-      <dt>CD</dt><dd>Fruto, gravado na Suíça com o tecladista Mikail Paklin</dd>
-      <dt>CD</dt><dd>São Punk Piripaque Industrial, com a Banda Kaliman (RGE-Som Livre)</dd>
-    </dl>
-  </div>
-  <div class="discs">
-    <img src="img/disco-1.jpg" alt="Encarte do disco Brazilian World Music">
-    <img src="img/disco-3.jpg" alt="Capa do disco São Punk Piripaque Industrial">
-    <img src="img/disco-2.jpg" alt="Capa do disco Fruto">
-  </div>
+  <div class="credits"><span><b>Produção executiva:</b> Haroldo Oliveira</span><span><b>Direção artística:</b> Adão Rosa Monteiro</span></div>
 </div></section>
 
 <section id="formatos"><div class="wrap">
@@ -487,13 +474,31 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
   <div class="videos" id="vids"></div>
 </div></section>
 
+<section id="haroldo" class="dark"><div class="wrap two">
+  <div>
+    <div class="eyebrow">Produção executiva</div>
+    <h2>Haroldo Oliveira <em>assina a produção executiva.</em></h2>
+    <p class="lead">Produtor musical e diretor do Zog Studio, Haroldo Oliveira é o produtor executivo do Jazz de Quilombolas. Militante das causas negras e antirracistas, atua em diversas frentes.</p>
+    <p>Esteve na Cerimônia de Abertura da Semana da Consciência Negra, organizada pela Marcha da Consciência Negra de SP na Câmara Municipal de São Paulo, ao lado de movimentos sociais na luta pela reparação.</p>
+    <dl class="specs">
+      <dt>Função</dt><dd>Produção executiva do Jazz de Quilombolas</dd>
+      <dt>Estúdio</dt><dd>Zog Studio, São Paulo</dd>
+      <dt>Trajetória</dt><dd>Compositor e produtor desde os nove anos de idade, com discos como Brazilian World Music, Fruto e São Punk Piripaque Industrial</dd>
+    </dl>
+  </div>
+  <div class="hphotos">
+    <figure><img src="img/haroldo-camara-selfie.jpg" alt="Haroldo Oliveira sorrindo diante do público na Câmara Municipal de São Paulo"><figcaption>Câmara Municipal de São Paulo</figcaption></figure>
+    <figure><img src="img/haroldo-camara-grupo.jpg" alt="Grupo com a faixa Semana da Consciência Negra, Reparação Já"><figcaption>Semana da Consciência Negra · Reparação Já</figcaption></figure>
+  </div>
+</div></section>
+
 <section id="contratar" class="alt"><div class="wrap">
   <div class="eyebrow">Como contratar</div>
   <h2>Simples, rápido e <em>direto com a produção.</em></h2>
   <div class="steps">
     <div class="step"><b>01</b>Conte o tipo de evento, a cidade e a data.</div>
     <div class="step"><b>02</b>Escolha o formato: show Jazz de Quilombolas ou Blues Maracatu.</div>
-    <div class="step"><b>03</b>A produção, com Haroldo Oliveira, confirma a data e as condições.</div>
+    <div class="step"><b>03</b>A produção executiva, com Haroldo Oliveira, confirma a data e as condições.</div>
   </div>
   <form id="form">
     <label>Seu nome<input name="nome" autocomplete="name" required></label>
@@ -511,7 +516,7 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
   <h2>Tudo o que você precisa <em>para decidir.</em></h2>
   <details><summary>Que tipo de música o Jazz de Quilombolas toca?</summary><p>Soul, funk, blues e jazz, com uma interpretação própria, marcada pela força da cultura negra e pela conexão entre as raízes africanas, brasileiras e americanas.</p></details>
   <details><summary>O que é o Blues Maracatu?</summary><p>É o grupo folclórico do Jazz de Quilombolas, criado por Dadá Trindade a partir de sua pesquisa sobre as semelhanças entre a música afro-brasileira e a afro-americana.</p></details>
-  <details><summary>Quem cuida da produção?</summary><p>A produção é de Haroldo Oliveira, e a direção artística, de Adão Rosa Monteiro.</p></details>
+  <details><summary>Quem cuida da produção?</summary><p>A produção executiva é de Haroldo Oliveira, e a direção artística, de Adão Rosa Monteiro.</p></details>
   <details><summary>Quando o grupo estreou?</summary><p>Em 21 de novembro de 2026, em Embu das Artes, São Paulo.</p></details>
 </div></section>
 
@@ -540,7 +545,7 @@ document.getElementById('track').innerHTML=places.concat(places).map(p=>`<span>$
 
 const members=[
  {n:'Dadá Trindade',r:'Voz e idealização',img:'dada-1',s:'Bailarina, cantora e pesquisadora da cultura popular. Criadora do Blues Maracatu e idealizadora do Jazz de Quilombolas.',more:'Nasceu no Rio de Janeiro em 1978 e começou a dançar com um ano de idade no Teatro Popular Solano Trindade. Levou a dança afro-brasileira à Itália e aos Estados Unidos, participou do filme O Nascimento do Samba e, na Região dos Lagos (RJ), criou o Blues Maracatu. Em 2026 fundou o Jazz de Quilombolas ao lado do pianista Adão Rosa Monteiro.'},
- {n:'Haroldo Oliveira',r:'Voz, violão e produção',img:'haroldo-2',s:'Compositor, músico, intérprete e produtor musical, diretor do Zog Studio e produtor executivo do grupo.',more:['Haroldo Oliveira começou sua jornada aos nove anos de idade. Compositor, músico, intérprete, produtor musical e diretor do Zog Studio, desenvolve um trabalho de música popular brasileira que explora as raízes de sua ancestralidade negra e sua brasilidade, passeando com swing e violão apurado por ritmos como samba, samba rock, samba de roda, boi-bumbá e ijexá, em composições autorais e em releituras dos grandes mestres da MPB.','Gravou pela RGE-Som Livre o CD São Punk Piripaque Industrial, um disco de reggae com faixas como Idioma (parceria com Da Ghama, ex-Cidade Negra), Guerra Santa e uma releitura reggae roots de Refavela, de Gilberto Gil. O CD Fruto, gravado na Suíça com o tecladista Mikail Paklin e outros músicos da cena europeia, traz Fruto, Levar o Samba, Noite e Alô Moisés.','Produziu e participou do CD Cantorias, coletânea do Sarau Encontro de Utopias, com a canção Sonho Grátis. O DVD solo 3X4 registra arranjos de violão preparados para o show solo. Seu trabalho mais recente é o EP Brazilian World Music, com participação do guitarrista Renato Piau, que tocou com Luiz Melodia e Tim Maia.','Militante das causas negras e antirracistas, atua em diversas frentes. No Jazz de Quilombolas, assina a produção executiva e toca violão.']},
+ {n:'Haroldo Oliveira',r:'Produção executiva',img:'haroldo-2',s:'Produtor executivo do Jazz de Quilombolas. Produtor musical e diretor do Zog Studio.',more:['Haroldo Oliveira começou sua jornada aos nove anos de idade. Compositor, músico, intérprete, produtor musical e diretor do Zog Studio, desenvolve um trabalho de música popular brasileira que explora as raízes de sua ancestralidade negra e sua brasilidade, passeando com swing e violão apurado por ritmos como samba, samba rock, samba de roda, boi-bumbá e ijexá, em composições autorais e em releituras dos grandes mestres da MPB.','Gravou pela RGE-Som Livre o CD São Punk Piripaque Industrial, um disco de reggae com faixas como Idioma (parceria com Da Ghama, ex-Cidade Negra), Guerra Santa e uma releitura reggae roots de Refavela, de Gilberto Gil. O CD Fruto, gravado na Suíça com o tecladista Mikail Paklin e outros músicos da cena europeia, traz Fruto, Levar o Samba, Noite e Alô Moisés.','Produziu e participou do CD Cantorias, coletânea do Sarau Encontro de Utopias, com a canção Sonho Grátis. O DVD solo 3X4 registra arranjos de violão preparados para o show solo. Seu trabalho mais recente é o EP Brazilian World Music, com participação do guitarrista Renato Piau, que tocou com Luiz Melodia e Tim Maia.','Militante das causas negras e antirracistas, atua em diversas frentes. No Jazz de Quilombolas, assina a produção executiva.']},
  {n:'Rafael de Assis',r:'Guitarra e violão',img:'rafael',s:'Guitarrista, violonista e compositor autodidata, criador do projeto Noites Ritmadas.',more:['Rafael de Assis é violonista, guitarrista e compositor autodidata. Advogado de profissão, mantém a carreira musical em paralelo. Já acompanhou bandas, cantoras e cantores em Sescs, teatros, bares, festas e eventos corporativos, e participou da gravação de singles, EPs e álbuns de artistas variados.','Na guitarra e no violão, passa por MPB, samba, pagode, samba rock, R&B, violão erudito, choro, flamenco, pop, rock, jazz, fusion, hip hop, neo soul e funk, da execução harmônica à improvisação melódica.','Desde 2019 é guitarrista do músico senegalês Alioune Gueye, o Kunta Kintê, e gravou em estúdio o single Old Skillz, com participação de Luedji Luna. Desde 2025 acompanha o músico e professor senegalês Daffa Fily Kanouté em apresentações sobre cultura africana nos Sescs.','Em 2021 criou o projeto Noites Ritmadas, de músicas autorais em sua maioria instrumentais, entre o fusion, o jazz, o R&B, o blues, o rock, o samba e as latinidades. O EP de mesmo nome saiu em 2023 nas plataformas digitais.'],links:[['EP Noites Ritmadas no Spotify','https://open.spotify.com/album/1WpEhpLNEEoizvL5NfZsRw'],['EP no YouTube','https://youtube.com/playlist?list=OLAK5uy_lstMJy4CIs20K_nVPzhGTda8jg3CvRBMo'],['Banda ao vivo','https://youtu.be/yovxR8MPO_o'],['Instagram @rfldeassis','https://www.instagram.com/rfldeassis']]},
  {n:'Luís Bastos',r:'Percussão',img:'luis',s:'Percussionista do grupo.',more:'Percussionista do Jazz de Quilombolas, responsável pelas congas e pela base rítmica do grupo.'}
 ];
@@ -554,7 +559,7 @@ const photos=[
  ['show-8','Voz no espetáculo','Shows'],['show-9','Voz no espetáculo','Shows'],['show-7','Guitarra diante do público','Shows'],['show-6','Guitarra e teclado','Shows'],['hero','Apresentação com voz, guitarra e teclado','Shows'],
  ['ensaio-1','Ensaio aberto','Ensaios'],['ensaio-2','Ensaio aberto','Ensaios'],['ensaio-3','Roda de dança','Ensaios'],['ensaio-4','Roda de dança','Ensaios'],['ensaio-5','Tambores no ensaio','Ensaios'],['ensaio-6','Ensaio','Ensaios'],['ensaio-7','Ensaio','Ensaios'],['ensaio-8','Ensaio','Ensaios'],
  ['dada-1','Dadá Trindade','Dadá Trindade'],['dada-2','Dadá Trindade','Dadá Trindade'],
- ['haroldo-praia','Haroldo Oliveira','Músicos'],['haroldo-3','Haroldo Oliveira','Músicos'],['haroldo-renato','Haroldo Oliveira e Renato Piau','Músicos'],['haroldo-4','Haroldo Oliveira na rádio WPFW 89.3 FM','Músicos'],['haroldo-5','Haroldo Oliveira','Músicos'],['haroldo-6','Haroldo Oliveira na Avenida Paulista','Músicos'],['haroldo-7','Haroldo Oliveira','Músicos'],['haroldo','Haroldo Oliveira','Músicos'],['rafael-4','Rafael de Assis no palco','Músicos'],['rafael-2','Rafael de Assis','Músicos'],['rafael-3','Rafael de Assis','Músicos'],['luis','Luís Bastos','Músicos'],
+ ['haroldo-praia','Haroldo Oliveira','Integrantes'],['haroldo-3','Haroldo Oliveira','Integrantes'],['haroldo-renato','Haroldo Oliveira e Renato Piau','Integrantes'],['haroldo-4','Haroldo Oliveira na rádio WPFW 89.3 FM','Integrantes'],['haroldo-5','Haroldo Oliveira','Integrantes'],['haroldo-6','Haroldo Oliveira na Avenida Paulista','Integrantes'],['haroldo-7','Haroldo Oliveira','Integrantes'],['haroldo','Haroldo Oliveira','Integrantes'],['rafael-4','Rafael de Assis no palco','Integrantes'],['rafael-2','Rafael de Assis','Integrantes'],['rafael-3','Rafael de Assis','Integrantes'],['luis','Luís Bastos','Integrantes'],
  ['memoria-1','Apresentação de maracatu na Unicamp, com o Teatro Popular Solano Trindade','Memória'],['memoria-2','Maracatu do Teatro Popular Solano Trindade','Memória'],['memoria-3','Encontro de folclore, Teatro Popular Solano Trindade','Memória']
 ];
 let view=[],idx=0;
@@ -572,7 +577,7 @@ rail.addEventListener('click',e=>{const i=e.target.dataset.r;if(i!==undefined)op
 document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.d*rail.clientWidth*.8,behavior:'smooth'})));
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:320});if(e.key==='ArrowLeft')rail.scrollBy({left:-320})});
 
-const cats=['Todas','Blues Maracatu','Shows','Ensaios','Dadá Trindade','Músicos','Memória'];let cur='Todas';
+const cats=['Todas','Blues Maracatu','Shows','Ensaios','Dadá Trindade','Integrantes','Memória'];let cur='Todas';
 const render=()=>{
   $('filters').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const l=photos.filter(p=>cur==='Todas'||p[2]===cur);
