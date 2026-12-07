@@ -250,6 +250,18 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
 .vplayer figcaption{margin-top:12px;font-size:14px;color:#c9d5ff}
 .vplayer figcaption b{color:#fff;font-weight:500}
 
+/* abertura: integrantes lado a lado em degradê */
+.band4{padding:10px}
+.strips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;aspect-ratio:10/11;border-radius:8px;overflow:hidden;background:#030924}
+.strip{position:relative;margin:0;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.78) contrast(1.15)!important;transform:scale(1.02);transition:filter .6s,transform .8s}
+.strip::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(26,63,196,.35) 0%,rgba(26,63,196,.08) 35%,rgba(7,26,92,.55) 70%,rgba(3,9,36,.95) 100%);mix-blend-mode:normal;pointer-events:none}
+.strip::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(91,125,255,.25),transparent 55%);mix-blend-mode:screen;pointer-events:none}
+.strip:hover img{filter:grayscale(.15) brightness(.92) contrast(1.08)!important;transform:scale(1.06)}
+.strip figcaption{position:absolute;left:10px;right:8px;bottom:14px;z-index:2;color:#c9d5ff;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;line-height:1.3}
+.strip figcaption b{display:block;color:#fff;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:clamp(15px,1.5vw,19px);margin-bottom:3px}
+@media(max-width:640px){.strip figcaption{left:6px;bottom:10px;font-size:9px}.strip figcaption b{font-size:13px}}
+
 @media (max-width:900px){
   .hero .wrap,.two{grid-template-columns:1fr}
   .event{grid-template-columns:96px minmax(0,1fr)}.event img{grid-column:1/-1}
@@ -289,7 +301,14 @@ dialog::backdrop{background:radial-gradient(circle at 50% 30%,#0b1f6ef0,#020617f
       <div class="btns"><a class="btn fill" href="#contratar">Consultar agenda ↗</a><a class="btn line" href="#video">Assistir ao grupo ↘</a></div>
       <p class="contact-line">Siga <a href="https://www.instagram.com/bluesmaracatu">@bluesmaracatu</a> no Instagram</p>
     </div>
-    <div class="frame"><span class="badge">Agenda aberta para contratações</span><img src="img/dada-1.jpg" alt="Dadá Trindade de vestido azul-claro e colar de búzios"></div>
+    <div class="frame band4"><span class="badge">Agenda aberta para contratações</span>
+      <div class="strips">
+        <figure class="strip"><img src="img/dada-retrato.jpg" alt="Dadá Trindade" style="object-position:44% 22%"><figcaption><b>Dadá Trindade</b>Voz</figcaption></figure>
+        <figure class="strip"><img src="img/haroldo-2.jpg" alt="Haroldo Oliveira" style="object-position:50% 20%"><figcaption><b>Haroldo Oliveira</b>Violão</figcaption></figure>
+        <figure class="strip"><img src="img/rafael.jpg" alt="Rafael de Assis" style="object-position:55% 32%"><figcaption><b>Rafael de Assis</b>Guitarra</figcaption></figure>
+        <figure class="strip"><img src="img/luis.jpg" alt="Luís Bastos" style="object-position:47% 25%"><figcaption><b>Luís Bastos</b>Percussão</figcaption></figure>
+      </div>
+    </div>
   </div>
   <div class="marquee" aria-label="Por onde a trajetória passou">
     <div class="cap">Uma trajetória que passa por</div>
